@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offsets — Downloads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f4;
+    --fg: #0a0a0a;
+    --muted: rgba(10,10,10,.58);
+    --glass: rgba(255,255,255,.42);
+    --glass-border: rgba(10,10,10,.10);
+    --glass-hi: rgba(255,255,255,.75);
+    --blob-a: #000000;
+    --blob-b: #6b6b6b;
+    --blob-c: #bdbdbd;
+    --blob-opacity: .16;
+    --btn-bg: #0a0a0a;
+    --btn-fg: #ffffff;
+    --spot: rgba(0,0,0,.07);
+    --shadow: 0 10px 40px -12px rgba(0,0,0,.18);
+  }
+  :root[data-theme="dark"] {
+    --bg: #050505;
+    --fg: #f5f5f5;
+    --muted: rgba(245,245,245,.56);
+    --glass: rgba(255,255,255,.045);
+    --glass-border: rgba(255,255,255,.10);
+    --glass-hi: rgba(255,255,255,.14);
+    --blob-a: #ffffff;
+    --blob-b: #8a8a8a;
+    --blob-c: #3a3a3a;
+    --blob-opacity: .14;
+    --btn-bg: #f5f5f5;
+    --btn-fg: #050505;
+    --spot: rgba(255,255,255,.07);
+    --shadow: 0 10px 50px -12px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    transition: background-color .5s ease, color .5s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- animated background ---------- */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: var(--blob-opacity);
+    transition: opacity .5s ease, background .5s ease;
+    will-change: transform;
+  }
+  .b1 { width: 52vmax; height: 52vmax; background: var(--blob-a); top: -18vmax; left: -12vmax; animation: drift1 26s ease-in-out infinite alternate; }
+  .b2 { width: 44vmax; height: 44vmax; background: var(--blob-b); bottom: -16vmax; right: -10vmax; animation: drift2 32s ease-in-out infinite alternate; }
+  .b3 { width: 34vmax; height: 34vmax; background: var(--blob-c); top: 30%; left: 45%; animation: drift3 22s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(18vw, 22vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-22vw, -18vh) scale(.9); } }
+  @keyframes drift3 { 0% { transform: translate(-10vw, -8vh) scale(1); } 100% { transform: translate(12vw, 10vh) scale(1.25); } }
+
+  .grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--glass-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    opacity: .55;
+  }
+  .noise {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---------- cursor spotlight ---------- */
+  .spotlight {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), var(--spot), transparent 60%);
+    transition: opacity .3s ease;
+  }
+
+  /* ---------- layout ---------- */
+  .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+
+  header.top { display: flex; justify-content: flex-end; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 500 13px/1 "Space Grotesk", sans-serif; letter-spacing: .02em;
+    color: var(--fg);
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    padding: 9px 14px 9px 10px; border-radius: 999px; cursor: pointer;
+    transition: transform .2s ease, border-color .3s ease;
+  }
+  .toggle:hover { transform: translateY(-1px); border-color: var(--glass-hi); }
+  .toggle:focus-visible, .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .toggle svg { width: 18px; height: 18px; }
+  .toggle .moon { display: none; }
+  :root[data-theme="dark"] .toggle .sun { display: none; }
+  :root[data-theme="dark"] .toggle .moon { display: block; }
+
+  .hero { text-align: center; padding: 9vh 0 7vh; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--muted);
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fg); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  h1 {
+    font-weight: 700; letter-spacing: -.045em; line-height: .95;
+    font-size: clamp(44px, 8.5vw, 104px);
+    margin: 26px 0 20px;
+  }
+  h1 .soft { color: var(--muted); }
+  .sub { max-width: 560px; margin: 0 auto; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.55; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; width: 100%; } }
+
+  .card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: 26px 24px 24px; border-radius: 22px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+    transition: border-color .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  /* per-card spotlight that follows cursor */
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(360px circle at var(--cx, -200px) var(--cy, -200px), var(--spot), transparent 65%);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .card:hover::before { opacity: 1.6; }
+  .card:hover { border-color: var(--glass-hi); transform: translateY(-3px); }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    border: 1px solid var(--glass-border); background: var(--glass);
+  }
+  .icon svg { width: 22px; height: 22px; }
+  .tag { font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--glass-border); padding: 6px 9px; border-radius: 999px; }
+
+  .card h2 { font: 600 22px/1.15 "JetBrains Mono", ui-monospace, monospace; letter-spacing: -.02em; margin-bottom: 10px; word-break: break-word; }
+  .card p { font-size: 15px; line-height: 1.55; color: var(--muted); margin-bottom: 26px; flex: 1; }
+  .meta { display: flex; gap: 14px; font: 400 12px/1 "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 18px; }
+
+  .actions { display: flex; gap: 10px; }
+  .btn {
+    position: relative; overflow: hidden; flex: 1 1 0; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 50px; border: 0; border-radius: 14px; cursor: pointer; text-decoration: none;
+    font: 600 15px/1 "Space Grotesk", sans-serif; letter-spacing: .01em;
+    background: var(--btn-bg); color: var(--btn-fg);
+    transition: transform .2s ease, box-shadow .3s ease, background .4s ease, color .4s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px var(--fg); }
+  .btn:active { transform: translateY(1px) scale(.99); }
+  .btn svg { width: 18px; height: 18px; transition: transform .3s ease; }
+  .btn:hover svg { transform: translateY(2px); }
+  .btn-raw:hover svg { transform: translate(2px, -2px); }
+  .btn .label { display: inline-flex; align-items: center; gap: 10px; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
+  .btn .done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; transform: translateY(110%); opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
+  .btn.is-busy .label, .btn.is-done .label { transform: translateY(-110%); opacity: 0; }
+  .btn.is-busy .busy, .btn.is-done .ok { transform: translateY(0); opacity: 1; }
+  .btn.is-done .busy { transform: translateY(-110%); opacity: 0; }
+  .btn.is-busy { pointer-events: none; }
+  .btn.is-done { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Raw: inverse of Download */
+  .btn-raw { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
+  .btn-raw.is-done { background: var(--btn-bg); color: var(--btn-fg); box-shadow: none; }
+
+  footer {
+    margin-top: auto; padding-top: 80px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font: 400 13px/1.4 "JetBrains Mono", monospace; color: var(--muted);
+  }
+  footer .line { flex: 1 1 100%; height: 1px; background: var(--glass-border); margin-bottom: 18px; }
+
+  /* ---------- entrance animations ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  .loaded .reveal { animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d, 0) * 110ms + 80ms); }
+  @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .dot { animation: none !important; }
+    .reveal { opacity: 1; transform: none; filter: none; }
+    .loaded .reveal { animation: none; }
+  }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="top reveal" style="--d:0">
+      <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>
+        <span id="themeLabel">Light</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow reveal" style="--d:1"><span class="dot"></span>Latest build · ready</span>
+      <h1 class="reveal" style="--d:2">Grab the files.<br><span class="soft">Skip the noise.</span></h1>
+      <p class="sub reveal" style="--d:3">Three files, one click each. Pick what you need below and it lands straight in your downloads folder.</p>
+    </section>
+
+    <main class="cards">
+      <article class="card reveal" style="--d:4">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M13.5 5l-3 14"/></svg></div>
+          <span class="tag">Header</span>
+        </div>
+        <h2>offsets.hpp</h2>
+        <p>The standard offsets header. Drop it into your project and include it like any other header.</p>
+        <div class="meta"><span>C++</span><span>·</span><span>.hpp</span></div>
+        <div class="actions">
+          <a class="btn" href="https://stronggato.github.io/offsets.hpp" download="offsets.hpp" data-download="https://stronggato.github.io/offsets.hpp" data-file="offsets.hpp">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</span>
+            <span class="done busy" aria-hidden="true"><span class="spinner"></span>Downloading…</span>
+            <span class="done ok" aria-hidden="true">Downloaded ✓</span>
+          </a>
+          <a class="btn btn-raw" href="https://raw.githubusercontent.com/stronggato/stronggato.github.io/refs/heads/main/offsets.hpp" target="_blank" rel="noopener noreferrer" data-file="offsets.hpp">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Raw</span>
+            <span class="done ok" aria-hidden="true">Opened ✓</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:5">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></div>
+          <span class="tag">Verified</span>
+        </div>
+        <h2>verifiedoffsets.hpp</h2>
+        <p>The same header, but checked. Use this one when you want values that have been confirmed.</p>
+        <div class="meta"><span>C++</span><span>·</span><span>.hpp</span></div>
+        <div class="actions">
+          <a class="btn" href="https://stronggato.github.io/verifiedoffsets.hpp" download="verifiedoffsets.hpp" data-download="https://stronggato.github.io/verifiedoffsets.hpp" data-file="verifiedoffsets.hpp">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</span>
+            <span class="done busy" aria-hidden="true"><span class="spinner"></span>Downloading…</span>
+            <span class="done ok" aria-hidden="true">Downloaded ✓</span>
+          </a>
+          <a class="btn btn-raw" href="https://raw.githubusercontent.com/stronggato/stronggato.github.io/refs/heads/main/verifiedoffsets.hpp" target="_blank" rel="noopener noreferrer" data-file="verifiedoffsets.hpp">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Raw</span>
+            <span class="done ok" aria-hidden="true">Opened ✓</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:6">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5H6.5a2 2 0 0 0-2 2V10c0 1.1-.9 2-2 2 1.1 0 2 .9 2 2v4.5a2 2 0 0 0 2 2H8M16 3.5h1.5a2 2 0 0 1 2 2V10c0 1.1.9 2 2 2-1.1 0-2 .9-2 2v4.5a2 2 0 0 1-2 2H16"/></svg></div>
+          <span class="tag">Report</span>
+        </div>
+        <h2>dumpreport.json</h2>
+        <p>The full dump report in JSON. Handy for diffing between builds or feeding into your own tools.</p>
+        <div class="meta"><span>JSON</span><span>·</span><span>.json</span></div>
+        <div class="actions">
+          <a class="btn" href="https://stronggato.github.io/dumpreport.json" download="dumpreport.json" data-download="https://stronggato.github.io/dumpreport.json" data-file="dumpreport.json">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</span>
+            <span class="done busy" aria-hidden="true"><span class="spinner"></span>Downloading…</span>
+            <span class="done ok" aria-hidden="true">Downloaded ✓</span>
+          </a>
+          <a class="btn btn-raw" href="https://raw.githubusercontent.com/stronggato/stronggato.github.io/refs/heads/main/dumpreport.json" target="_blank" rel="noopener noreferrer" data-file="dumpreport.json">
+            <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Raw</span>
+            <span class="done ok" aria-hidden="true">Opened ✓</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="reveal" style="--d:7">
+      <div class="line"></div>
+      <span>© 2026 Offsets</span>
+      <span>Hosted on stronggato.github.io</span>
+    </footer>
+  </div>
+
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ----- theme: follow system, allow manual override (in-memory) ----- */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var manual = null;
+  var label = document.getElementById('themeLabel');
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+  }
+  function systemTheme() { return mq && mq.matches ? 'dark' : 'light'; }
+  apply(systemTheme());
+  if (mq) {
+    var onChange = function () { if (!manual) apply(systemTheme()); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    manual = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(manual);
+  });
+
+  /* ----- entrance ----- */
+  requestAnimationFrame(function () { document.body.classList.add('loaded'); });
+
+  /* ----- cursor spotlight (page + per card) ----- */
+  var cards = document.querySelectorAll('.card');
+  var raf = null, mx = 0, my = 0;
+  window.addEventListener('pointermove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = null;
+      root.style.setProperty('--mx', mx + 'px');
+      root.style.setProperty('--my', my + 'px');
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        cards[i].style.setProperty('--cx', (mx - r.left) + 'px');
+        cards[i].style.setProperty('--cy', (my - r.top) + 'px');
+      }
+    });
+  }, { passive: true });
+
+  /* ----- downloads: fetch the real file, save it under its own name ----- */
+  var live = document.getElementById('live');
+  function flash(btn, msg) {
+    btn.classList.remove('is-busy');
+    btn.classList.add('is-done');
+    live.textContent = msg;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.classList.remove('is-done'); }, 2200);
+  }
+  function save(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+  var dls = document.querySelectorAll('.btn[data-download]');
+  for (var i = 0; i < dls.length; i++) {
+    dls[i].addEventListener('click', function (e) {
+      var btn = this, src = btn.getAttribute('data-download'), name = btn.getAttribute('data-file');
+      if (!window.fetch || !window.Blob) return; /* let the plain link handle it */
+      e.preventDefault();
+      if (btn.classList.contains('is-busy')) return;
+      btn.classList.remove('is-done');
+      btn.classList.add('is-busy');
+      fetch(src, { mode: 'cors', cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then(function (buf) {
+          /* octet-stream forces a save instead of opening JSON in the browser */
+          save(new Blob([buf], { type: 'application/octet-stream' }), name);
+          flash(btn, 'Downloaded ' + name);
+        })
+        .catch(function () {
+          btn.classList.remove('is-busy');
+          window.open(src, '_blank', 'noopener');
+          live.textContent = 'Opened ' + name + ' in a new tab';
+        });
+    });
+  }
+  var raws = document.querySelectorAll('.btn-raw');
+  for (var k = 0; k < raws.length; k++) {
+    raws[k].addEventListener('click', function () {
+      flash(this, 'Opened raw ' + this.getAttribute('data-file'));
+    });
+  }
+})();
+</script>
+</body>
+</html>
