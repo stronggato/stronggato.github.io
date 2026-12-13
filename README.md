@@ -1,1 +1,0 @@
-# stronggato.github.io
