@@ -3,9 +3,9 @@
 #include <cstdint>
 
 // Dumped by: classdumper
-// Timestamp (HH:MM:SS | DD-MM-YYYY): 17:41:09 | 18-12-2026
-// Roblox version: version-43c2aca1168645f1
-// verified-flat=7673 composite-fields=23 composite-pointers=11
+// Timestamp (HH:MM:SS | DD-MM-YYYY): 12:04:19 | 20-12-2026
+// Roblox version: version-c1f9d027352b4852
+// verified-flat=7596 composite-fields=22 composite-pointers=10
 
 namespace Offsets
 {
@@ -64,11 +64,6 @@ namespace Offsets
     namespace VideoDeviceInputData
     {
         inline constexpr std::uintptr_t Active = 0x110;
-    }
-
-    namespace VideoSamplerData
-    {
-        inline constexpr std::uintptr_t TimeLength = 0x230;
     }
 
     namespace WorldRootData
@@ -290,7 +285,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Color = 0xD8;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Enabled = 0xA1;
-        inline constexpr std::uintptr_t MaxTorque = 0x27C;
+        inline constexpr std::uintptr_t MaxTorque = 0x164;
         inline constexpr std::uintptr_t ReactionTorqueEnabled = 0x16C;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t Visible = 0xDC;
@@ -404,15 +399,8 @@ namespace Offsets
     namespace AnimationPlayer
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t AutoPlay = 0x140;
-        inline constexpr std::uintptr_t CurrentFrame = 0x138;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Enabled = 0x141;
-        inline constexpr std::uintptr_t IsActive = 0x142;
-        inline constexpr std::uintptr_t Loop = 0x144;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t Speed = 0x13C;
-        inline constexpr std::uintptr_t TimePosition = 0x130;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -514,6 +502,13 @@ namespace Offsets
         inline constexpr std::uintptr_t AnimTrackWeight7 = 0x2A8;
         inline constexpr std::uintptr_t AnimTrackWeight8 = 0x2B8;
         inline constexpr std::uintptr_t AnimTrackWeight9 = 0x2C8;
+        inline constexpr std::uintptr_t AnimationId10 = 0x2E8;
+        inline constexpr std::uintptr_t AnimationId11 = 0x2F0;
+        inline constexpr std::uintptr_t AnimationId12 = 0x2F8;
+        inline constexpr std::uintptr_t AnimationId13 = 0x300;
+        inline constexpr std::uintptr_t AnimationId14 = 0x308;
+        inline constexpr std::uintptr_t AnimationId15 = 0x310;
+        inline constexpr std::uintptr_t AnimationId9 = 0x350;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t FacsReplicationData = 0xA0;
@@ -598,7 +593,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Interface = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -1061,12 +1055,10 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t CachedRemoteSource = 0xA0;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t LODCriticality = 0x120;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t SandboxedSource = 0xE0;
         inline constexpr std::uintptr_t ScriptFlags = 0xDE;
         inline constexpr std::uintptr_t ScriptGuid = 0xB8;
-        inline constexpr std::uintptr_t Source = 0xF0;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -1074,7 +1066,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t LODLevel = 0xBC;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -1109,19 +1100,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t EnableClimbing = 0x9C;
-        inline constexpr std::uintptr_t EnableCrouching = 0x9D;
-        inline constexpr std::uintptr_t EnableFallingDown = 0x9E;
-        inline constexpr std::uintptr_t EnableGettingUp = 0x9F;
-        inline constexpr std::uintptr_t EnableHolding = 0xA0;
-        inline constexpr std::uintptr_t EnableJumping = 0xA1;
-        inline constexpr std::uintptr_t EnableReaching = 0xA2;
-        inline constexpr std::uintptr_t EnableRunning = 0xA3;
-        inline constexpr std::uintptr_t EnableSitting = 0xA4;
-        inline constexpr std::uintptr_t EnableSprinting = 0xA5;
-        inline constexpr std::uintptr_t EnableSwimming = 0xA6;
-        inline constexpr std::uintptr_t EnableTurning = 0xA7;
-        inline constexpr std::uintptr_t HighFidelityMotionEnabled = 0xA8;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -1180,13 +1158,7 @@ namespace Offsets
         inline constexpr std::uintptr_t CustomWalkAnimationEnabled = 0x181;
         inline constexpr std::uintptr_t CustomWalkAnimationId = 0xF0;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t MoodAnimationOverride = 0x138;
-        inline constexpr std::uintptr_t PointEmoteOverride = 0x140;
-        inline constexpr std::uintptr_t RunAnimationOverride = 0x148;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t SwimAnimationOverride = 0x150;
-        inline constexpr std::uintptr_t SwimIdleAnimationOverride = 0x158;
-        inline constexpr std::uintptr_t WaveEmoteOverride = 0x168;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -1214,7 +1186,6 @@ namespace Offsets
         inline constexpr std::uintptr_t CustomHeightScale = 0x130;
         inline constexpr std::uintptr_t CustomLeftArmEnabled = 0x168;
         inline constexpr std::uintptr_t CustomLeftArmId = 0xC0;
-        inline constexpr std::uintptr_t CustomLeftLegEnabled = 0x169;
         inline constexpr std::uintptr_t CustomLeftLegId = 0xC8;
         inline constexpr std::uintptr_t CustomMoodEnabled = 0x16A;
         inline constexpr std::uintptr_t CustomMoodId = 0xD0;
@@ -1229,12 +1200,7 @@ namespace Offsets
         inline constexpr std::uintptr_t CustomWorldHeight = 0x148;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t KeepPlayerHead = 0x16E;
-        inline constexpr std::uintptr_t LeftArmOverride = 0xF8;
-        inline constexpr std::uintptr_t LeftLegOverride = 0x100;
-        inline constexpr std::uintptr_t RightArmOverride = 0x108;
-        inline constexpr std::uintptr_t RightLegOverride = 0x110;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t TorsoOverride = 0x118;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -1244,7 +1210,6 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t ServerFeatures = 0xE8;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -1252,8 +1217,6 @@ namespace Offsets
     namespace AvatarClothingRules
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t ClassicShirtOverride = 0xA0;
-        inline constexpr std::uintptr_t ClassicTShirtOverride = 0xA8;
         inline constexpr std::uintptr_t CustomClassicPantsAccessoryEnabled = 0x16C;
         inline constexpr std::uintptr_t CustomClassicPantsAccessoryId = 0xB0;
         inline constexpr std::uintptr_t CustomClassicShirtsAccessoryEnabled = 0x16D;
@@ -1279,17 +1242,8 @@ namespace Offsets
         inline constexpr std::uintptr_t CustomTShirtAccessoryEnabled = 0x177;
         inline constexpr std::uintptr_t CustomTShirtAccessoryId = 0x108;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t DressSkirtAccessoryOverride = 0x110;
-        inline constexpr std::uintptr_t JacketAccessoryOverride = 0x118;
-        inline constexpr std::uintptr_t LeftShoeAccessoryOverride = 0x120;
         inline constexpr std::uintptr_t LimitBounds = 0x158;
-        inline constexpr std::uintptr_t PantsAccessoryOverride = 0x128;
-        inline constexpr std::uintptr_t RightShoeAccessoryOverride = 0x130;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t ShirtAccessoryOverride = 0x138;
-        inline constexpr std::uintptr_t ShortsAccessoryOverride = 0x140;
-        inline constexpr std::uintptr_t SweaterAccessoryOverride = 0x148;
-        inline constexpr std::uintptr_t TShirtAccessoryOverride = 0x150;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -1471,6 +1425,8 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -1688,10 +1644,8 @@ namespace Offsets
 
     namespace BodyAngularVelocity
     {
-        inline constexpr std::uintptr_t AngularVelocity = 0x270;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t MaxTorque = 0x27C;
         inline constexpr std::uintptr_t P = 0x288;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t angularvelocity = 0x270;
@@ -1725,7 +1679,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Force = 0x268;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t force = 0x268;
@@ -1735,7 +1688,7 @@ namespace Offsets
     namespace BodyGyro
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t CFrame = 0x158;
+        inline constexpr std::uintptr_t CFrame = 0x270;
         inline constexpr std::uintptr_t D = 0x2AC;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t P = 0x2B0;
@@ -1782,7 +1735,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Force = 0x268;
         inline constexpr std::uintptr_t Location = 0x274;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
@@ -1821,7 +1773,6 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t Value = 0xA0;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -1839,7 +1790,6 @@ namespace Offsets
         inline constexpr std::uintptr_t SizeRelativeOffset = 0x130;
         inline constexpr std::uintptr_t Transparency = 0xCC;
         inline constexpr std::uintptr_t Visible = 0xD0;
-        inline constexpr std::uintptr_t ZIndex = 0x140;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -2484,13 +2434,13 @@ namespace Offsets
     namespace ControllerManager
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t BaseMoveSpeed = 0x104;
-        inline constexpr std::uintptr_t BaseTurnSpeed = 0x108;
+        inline constexpr std::uintptr_t BaseMoveSpeed = 0x21C;
+        inline constexpr std::uintptr_t BaseTurnSpeed = 0x220;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t FacingDirection = 0xE0;
-        inline constexpr std::uintptr_t MovingDirection = 0xEC;
+        inline constexpr std::uintptr_t FacingDirection = 0x1F8;
+        inline constexpr std::uintptr_t MovingDirection = 0x204;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t UpDirection = 0xF8;
+        inline constexpr std::uintptr_t UpDirection = 0x210;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -2609,6 +2559,9 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -2928,7 +2881,6 @@ namespace Offsets
 
     namespace DataStoreOptions
     {
-        inline constexpr std::uintptr_t AllScopes = 0x98;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
@@ -2991,7 +2943,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Line = 0xA0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -3352,12 +3303,9 @@ namespace Offsets
 
     namespace ExperienceStateCaptureService
     {
-        inline constexpr std::uintptr_t AnimatedImageLabelSelectionEnabled = 0xAC;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t HiddenSelectionEnabled = 0xAD;
-        inline constexpr std::uintptr_t IsInBackground = 0xAE;
-        inline constexpr std::uintptr_t IsInCaptureMode = 0xAF;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -3367,7 +3315,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t IsServerDataModelRecorderActive = 0xB8;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -3489,7 +3436,6 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t ServiceState = 0xB0;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -3647,6 +3593,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -3785,6 +3732,8 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -3927,7 +3876,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t GamepadCursorEnabled = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -3989,12 +3937,8 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Font = 0xC0;
-        inline constexpr std::uintptr_t RichText = 0xD0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t Size = 0xC8;
-        inline constexpr std::uintptr_t Text = 0xA0;
-        inline constexpr std::uintptr_t Width = 0xCC;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -4266,7 +4210,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Size = 0x2C8;
         inline constexpr std::uintptr_t TotalGroupScale = 0x118;
         inline constexpr std::uintptr_t Transparency = 0x2FC;
-        inline constexpr std::uintptr_t Visible = 0xF1C;
+        inline constexpr std::uintptr_t Visible = 0x345;
         inline constexpr std::uintptr_t ZIndex = 0x33C;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -4525,7 +4469,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Active = 0x464;
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t Command = 0xA8;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t ModelMeshCFrame = 0x100;
         inline constexpr std::uintptr_t ModelMeshData = 0xE0;
@@ -4536,7 +4479,6 @@ namespace Offsets
         inline constexpr std::uintptr_t SlimHash = 0xE8;
         inline constexpr std::uintptr_t SlimNormalizationData = 0xF0;
         inline constexpr std::uintptr_t TextureId = 0x358;
-        inline constexpr std::uintptr_t TextureName = 0xA8;
         inline constexpr std::uintptr_t WorldPivotData = 0xF8;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -4863,7 +4805,6 @@ namespace Offsets
         inline constexpr std::uintptr_t SizeRelativeOffset = 0x130;
         inline constexpr std::uintptr_t Transparency = 0xCC;
         inline constexpr std::uintptr_t Visible = 0xD0;
-        inline constexpr std::uintptr_t ZIndex = 0x140;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -5050,7 +4991,6 @@ namespace Offsets
 
     namespace InsertService
     {
-        inline constexpr std::uintptr_t AllowInsertFreeModels = 0xA8;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
@@ -5197,8 +5137,11 @@ namespace Offsets
         inline constexpr std::uintptr_t MeshData = 0x368;
         inline constexpr std::uintptr_t MeshData2 = 0x3A0;
         inline constexpr std::uintptr_t MeshSize = 0x208;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
         inline constexpr std::uintptr_t OffCentered = 0x3BC;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -5335,7 +5278,7 @@ namespace Offsets
         inline constexpr std::uintptr_t AmbientOcclusionIntensity = 0x100;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t Brightness = 0x104;
-        inline constexpr std::uintptr_t ColorShift_Bottom = 0xD0;
+        inline constexpr std::uintptr_t ColorShift_Bottom = 0xC4;
         inline constexpr std::uintptr_t ColorShift_Top = 0xD0;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t EnvironmentDiffuseScale = 0x108;
@@ -5497,7 +5440,6 @@ namespace Offsets
         inline constexpr std::uintptr_t EntityData = 0xE0;
         inline constexpr std::uintptr_t EntityPosition = 0xF0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t SlimReplicationTimestampSec = 0xE8;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -5842,6 +5784,7 @@ namespace Offsets
         inline constexpr std::uintptr_t MeshSize = 0x208;
         inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -6006,7 +5949,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Icon = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -6109,8 +6051,11 @@ namespace Offsets
         inline constexpr std::uintptr_t MeshData = 0x368;
         inline constexpr std::uintptr_t MeshData2 = 0x3A0;
         inline constexpr std::uintptr_t MeshSize = 0x208;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
         inline constexpr std::uintptr_t OffCentered = 0x3BC;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -6319,13 +6264,7 @@ namespace Offsets
     namespace PackageLink
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t AutoUpdate = 0x124;
-        inline constexpr std::uintptr_t CanAutoUpdate = 0x125;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t HasNewVersion = 0x126;
-        inline constexpr std::uintptr_t ModifiedState = 0x120;
-        inline constexpr std::uintptr_t PackageContentSerialize = 0xA0;
-        inline constexpr std::uintptr_t PackageGuid = 0x110;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t VersionNumber = 0x118;
         inline constexpr std::uintptr_t archivable = 0x94;
@@ -6399,6 +6338,8 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -6459,6 +6400,7 @@ namespace Offsets
         inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
         inline constexpr std::uintptr_t OffCentered = 0x3BC;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -6521,7 +6463,6 @@ namespace Offsets
         inline constexpr std::uintptr_t ShapePartial = 0x57C;
         inline constexpr std::uintptr_t Size = 0x260;
         inline constexpr std::uintptr_t Speed = 0x524;
-        inline constexpr std::uintptr_t SpreadAngle = 0x52C;
         inline constexpr std::uintptr_t Squash = 0x2A0;
         inline constexpr std::uintptr_t Texture = 0x498;
         inline constexpr std::uintptr_t TimeScale = 0x584;
@@ -6777,6 +6718,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Color = 0x11C;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Mass = 0x1E0;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t RotVelocity = 0x26C;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t Size = 0x33C;
@@ -6881,13 +6823,8 @@ namespace Offsets
     namespace PlayerEmulatorService
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t CustomPoliciesEnabled = 0x114;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t PlayerEmulationEnabled = 0x115;
-        inline constexpr std::uintptr_t PrerollAdEnabled = 0x116;
-        inline constexpr std::uintptr_t PseudolocalizationEnabled = 0x117;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t TextElongationFactor = 0x110;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -6922,7 +6859,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Icon = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -6986,7 +6922,6 @@ namespace Offsets
 
     namespace PluginAction
     {
-        inline constexpr std::uintptr_t AllowBinding = 0x140;
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
@@ -7067,7 +7002,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Icon = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
@@ -7259,9 +7193,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Enabled = 0xD0;
-        inline constexpr std::uintptr_t MaxIndicatorsVisible = 0xC8;
-        inline constexpr std::uintptr_t MaxPromptsVisible = 0xCC;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -7764,7 +7695,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t IsCaptureModeForReport = 0xA8;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -7855,7 +7785,6 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t ScriptsDisabled = 0xB0;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -7985,7 +7914,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
-        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -8213,6 +8142,9 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -8292,10 +8224,7 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t EntityScale = 0xE8;
-        inline constexpr std::uintptr_t NumBones = 0xFC;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t SlimReplicationTimestampSec = 0xF0;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -8507,7 +8436,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Color = 0x11C;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Duration = 0x1D0;
-        inline constexpr std::uintptr_t Enabled = 0x174;
+        inline constexpr std::uintptr_t Enabled = 0x1D9;
         inline constexpr std::uintptr_t FrontParamA = 0xD0;
         inline constexpr std::uintptr_t FrontParamB = 0xD4;
         inline constexpr std::uintptr_t LeftParamA = 0xE0;
@@ -8516,7 +8445,10 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
         inline constexpr std::uintptr_t Neutral = 0x1DA;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -9071,7 +9003,6 @@ namespace Offsets
     namespace TeleportService
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t CustomizedTeleportUI = 0xB0;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
@@ -9113,6 +9044,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Massless = 0x122;
         inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
         inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -9156,11 +9088,7 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t ExtentsMax = 0xA0;
-        inline constexpr std::uintptr_t ExtentsMin = 0xA6;
-        inline constexpr std::uintptr_t IsSmooth = 0xB0;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t SizeInCells = 0xA0;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -9232,7 +9160,6 @@ namespace Offsets
         inline constexpr std::uintptr_t MultiLine = 0xB5C;
         inline constexpr std::uintptr_t OverlayNativeInput = 0xB5D;
         inline constexpr std::uintptr_t PlaceholderColor3 = 0xB00;
-        inline constexpr std::uintptr_t PlaceholderText = 0xA90;
         inline constexpr std::uintptr_t Position = 0x2A8;
         inline constexpr std::uintptr_t ReplicatedInsertionOrder = 0x104;
         inline constexpr std::uintptr_t RichText = 0xB5E;
@@ -9247,7 +9174,6 @@ namespace Offsets
         inline constexpr std::uintptr_t ShouldEmitUpAndDownArrowEvents = 0xB61;
         inline constexpr std::uintptr_t ShowNativeInput = 0xB62;
         inline constexpr std::uintptr_t Size = 0x2C8;
-        inline constexpr std::uintptr_t Text = 0x7C8;
         inline constexpr std::uintptr_t TextColor3 = 0xB0C;
         inline constexpr std::uintptr_t TextEditable = 0xB63;
         inline constexpr std::uintptr_t TextFits = 0xB64;
@@ -9560,11 +9486,8 @@ namespace Offsets
     namespace TextSource
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t CanSend = 0xE0;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
-        inline constexpr std::uintptr_t UserId = 0xD8;
-        inline constexpr std::uintptr_t UserIdReplicated = 0xD8;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -9810,6 +9733,7 @@ namespace Offsets
         inline constexpr std::uintptr_t MeshSize = 0x208;
         inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -9844,6 +9768,8 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -9971,7 +9897,7 @@ namespace Offsets
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t CursorIcon = 0xF8;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t DragAxis = 0x190;
+        inline constexpr std::uintptr_t DragAxis = 0x194;
         inline constexpr std::uintptr_t DragRotation = 0x1A0;
         inline constexpr std::uintptr_t DragUDim2 = 0x150;
         inline constexpr std::uintptr_t Enabled = 0x1C0;
@@ -10023,8 +9949,6 @@ namespace Offsets
     namespace UIGridLayout
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t CellPadding = 0x148;
-        inline constexpr std::uintptr_t CellSize = 0x148;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
         inline constexpr std::uintptr_t FillDirectionMaxCells = 0x178;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
@@ -10189,6 +10113,7 @@ namespace Offsets
         inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
         inline constexpr std::uintptr_t OffCentered = 0x3BC;
         inline constexpr std::uintptr_t PCDRequestId = 0x238;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -10365,7 +10290,7 @@ namespace Offsets
     namespace VehicleSeat
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t AreHingesDetected = 0x340;
+        inline constexpr std::uintptr_t AreHingesDetected = 0x338;
         inline constexpr std::uintptr_t AudioCanCollide = 0x11F;
         inline constexpr std::uintptr_t BackParamA = 0xB0;
         inline constexpr std::uintptr_t BackParamB = 0xB4;
@@ -10384,7 +10309,10 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
-        inline constexpr std::uintptr_t MaxSpeed = 0x210;
+        inline constexpr std::uintptr_t MaxSpeed = 0x208;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t NetworkOwnerV3 = 0x3D0;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -10395,9 +10323,9 @@ namespace Offsets
         inline constexpr std::uintptr_t ThrottleFloat = 0x210;
         inline constexpr std::uintptr_t TopParamA = 0x108;
         inline constexpr std::uintptr_t TopParamB = 0x10C;
-        inline constexpr std::uintptr_t Torque = 0x21C;
+        inline constexpr std::uintptr_t Torque = 0x214;
         inline constexpr std::uintptr_t Transparency = 0x118;
-        inline constexpr std::uintptr_t TurnSpeed = 0x220;
+        inline constexpr std::uintptr_t TurnSpeed = 0x218;
         inline constexpr std::uintptr_t Velocity = 0x260;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -10531,8 +10459,6 @@ namespace Offsets
         inline constexpr std::uintptr_t SelectionOrder = 0x330;
         inline constexpr std::uintptr_t SelectionRect2D = 0x2B8;
         inline constexpr std::uintptr_t Size = 0x2C8;
-        inline constexpr std::uintptr_t TimePosition = 0x6C0;
-        inline constexpr std::uintptr_t TimePositionReplicating = 0x6C0;
         inline constexpr std::uintptr_t TotalGroupScale = 0x118;
         inline constexpr std::uintptr_t Transparency = 0x2FC;
         inline constexpr std::uintptr_t VideoContent = 0x668;
@@ -10698,7 +10624,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Enabled = 0xD8;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -10708,7 +10633,6 @@ namespace Offsets
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
-        inline constexpr std::uintptr_t Enabled = 0xB8;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
@@ -10791,6 +10715,8 @@ namespace Offsets
         inline constexpr std::uintptr_t Locked = 0x121;
         inline constexpr std::uintptr_t Mass = 0x1E0;
         inline constexpr std::uintptr_t Massless = 0x122;
+        inline constexpr std::uintptr_t NetworkIsSleeping = 0x3F9;
+        inline constexpr std::uintptr_t PhysicsRepRootRef = 0x50;
         inline constexpr std::uintptr_t Reflectance = 0xF4;
         inline constexpr std::uintptr_t RightParamA = 0xF8;
         inline constexpr std::uintptr_t RightParamB = 0xFC;
@@ -10862,7 +10788,6 @@ namespace Offsets
         inline constexpr std::uintptr_t Thickness = 0x19C;
         inline constexpr std::uintptr_t Transparency = 0xCC;
         inline constexpr std::uintptr_t Visible = 0xD0;
-        inline constexpr std::uintptr_t ZIndex = 0x140;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
     }
@@ -10978,7 +10903,6 @@ namespace Offsets
     namespace WrapLayer
     {
         inline constexpr std::uintptr_t Archivable = 0x94;
-        inline constexpr std::uintptr_t BindOffset = 0x398;
         inline constexpr std::uintptr_t CageMeshContent = 0xA0;
         inline constexpr std::uintptr_t CageOrigin = 0x148;
         inline constexpr std::uintptr_t DefinesCapabilities = 0x94;
@@ -10986,14 +10910,8 @@ namespace Offsets
         inline constexpr std::uintptr_t HSRData = 0x138;
         inline constexpr std::uintptr_t HSRMeshIdData = 0x140;
         inline constexpr std::uintptr_t ImportOrigin = 0x178;
-        inline constexpr std::uintptr_t NonUniformScaleContent = 0x2A8;
-        inline constexpr std::uintptr_t ReferenceMeshContent = 0x2D8;
-        inline constexpr std::uintptr_t ReferenceOrigin = 0x3C8;
-        inline constexpr std::uintptr_t RotateUniformScaleContent = 0x308;
         inline constexpr std::uintptr_t Sandboxed = 0x94;
         inline constexpr std::uintptr_t TemporaryCageMeshId = 0x110;
-        inline constexpr std::uintptr_t TemporaryReferenceId = 0x348;
-        inline constexpr std::uintptr_t UniformScaleContent = 0x368;
         inline constexpr std::uintptr_t archivable = 0x94;
     }
 
@@ -11025,11 +10943,6 @@ namespace Offsets
         inline constexpr std::uintptr_t UVMinBound = 0xD0;
         inline constexpr std::uintptr_t archivable = 0x94;
         inline constexpr std::uintptr_t numExpectedDirectChildren = 0x88;
-    }
-
-    namespace VideoSampler
-    {
-        inline constexpr std::uintptr_t Composite = 0x98;
     }
 
 }
